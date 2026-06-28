@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orvex Models</title>
+    <link rel="icon" type="image/x-icon" href="img/favicom.ico">
+    <link rel="stylesheet" href="main.css" />
+</head>
+  <body>
+
+  <!-- Botón de idioma fijo en esquina superior derecha -->
+    <div class="lang-toggle">
+        <button id="btn-es" class="active" onclick="setLang('es')">ES</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+
+    <header>
+      <h1 data-es="Orvex Models Management" data-en="Orvex Models Management">Orvex Models Management</h1>
+        <p data-es="Crece tu marca. Monetiza tu contenido. Nosotros lo gestionamos." data-en="Grow your brand. Monetize your content. We manage it for you.">Crece tu marca. Monetiza tu contenido. Nosotros lo gestionamos.</p>
+        <a href="#contacto" class="btn" data-es="Quiero Empezar" data-en="I Want to Start">Quiero Empezar</a>
+    </header>
+
+    <section id="servicios">
+        <h2 data-es="Servicios" data-en="Services">Servicios</h2>
+        <div class="grid">
+            <div class="card">
+                <h3 data-es="Gestión de OnlyFans" data-en="OnlyFans Management">Gestión de OnlyFans</h3>
+                <p data-es="Nos encargamos de todo: mensajes, ventas, contenido y estrategia." data-en="We handle everything: messages, sales, content, and strategy.">Nos encargamos de todo: mensajes, ventas, contenido y estrategia.</p>
+            </div>
+            <div class="card">
+                <h3 data-es="Creación de Contenido" data-en="Content Creation">Creación de Contenido</h3>
+                <p data-es="Planificación, edición y publicación optimizada para máxima conversión." data-en="Planning, editing, and optimized publishing for maximum conversion.">Planificación, edición y publicación optimizada para máxima conversión.</p>
+            </div>
+            <div class="card">
+                <h3 data-es="Marketing y Crecimiento" data-en="Marketing and Growth">Marketing y Crecimiento</h3>
+                <p data-es="TikTok, Instagram, branding y aumento de suscriptores." data-en="TikTok, Instagram, branding, and subscriber growth.">TikTok, Instagram, branding y aumento de suscriptores.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre">
+        <h2 data-es="¿Por qué elegirnos?" data-en="Why choose us?">¿Por qué elegirnos?</h2>
+        <p data-es="Somos una agencia moderna centrada en crecimiento real, ventas y gestión completa del creador/a." data-en="We are a modern agency focused on real growth, sales, and complete creator management.">Somos una agencia moderna centrada en crecimiento real, ventas y gestión completa del creador/a.</p>
+    </section>
+
+    <section id="contacto">
+        <h2 data-es="Contacto" data-en="Contact">Contacto</h2>
+        <p data-es="¿Quieres trabajar con nosotros?" data-en="Want to work with us?">¿Quieres trabajar con nosotros?</p>
+        <a href="https://calendly.com/kiket25/30min" class="btn" data-es="Agendar LLamada" data-en="Book a Call">Agendar LLamada</a>
+    </section>
+
+    <footer>
+          <p data-es="© 2026 Orvex Models Management — Agencia OnlyFans" data-en="© 2026 Orvex Models Management — OnlyFans Agency">© 2026 Orvex Models Management — Agencia OnlyFans</p>
+    </footer>
+
+    <script>
+        function setLang(lang) {
+            // Cambia todos los elementos con data-es / data-en
+            document.querySelectorAll('[data-es][data-en]').forEach(el => {
+                el.textContent = el.getAttribute('data-' + lang);
+            });
+
+            // Actualiza el atributo lang del html
+            document.documentElement.lang = lang;
+
+            // Activa el botón correcto
+            document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+            // Guarda la preferencia
+            localStorage.setItem('preferredLang', lang);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferredLang');
+            setLang(savedLang === 'en' ? 'en' : 'es');
+        });
+    </script>
+</body>
+</html>

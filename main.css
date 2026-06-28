@@ -1,0 +1,125 @@
+:root {
+  --bg-main: #121212;      /* fondo principal */
+  --bg-soft: #181818;      /* secciones */
+  --text-main: #F2F2F2;    /* texto principal */
+  --text-muted: #9A9A9A;  /* texto secundario */
+  --accent: #B7B39A;      /* acento elegante */
+  --border-soft: #2A2A2A; /* líneas suaves */
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    align-items: flex-start;
+    background: var(--bg-main);
+    color: var(--text-main);
+}
+
+header {
+    position: relative;
+    padding: 140px 20px;
+    text-align: center;
+    background:
+      linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.7)),
+      url("img/banner.png") center/cover no-repeat;
+    background-position: center, top; 
+}
+
+h1 {
+    font-size: 3rem;
+    color: #fdfffc;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: white;
+    border: none;
+    color: black;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+  color: var(--bg-main);
+}
+
+section {
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 32px;
+    margin-top: 20px;
+
+}
+
+.card {
+    background: #1b1b1b;
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+.card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+.card p {
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: transparent;
+}
+/* ── Language Toggle ── */
+.lang-toggle {
+    position: fixed;
+    top: 18px;
+    right: 24px;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 999px;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+    font-family: inherit;
+}
+
+.lang-toggle button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: rgba(255,255,255,0.5);
+  transition: color 0.2s, background 0.2s;
+}
+
+.lang-toggle button.active {
+  background: white;
+  color: #111;
+  border-radius: 999px;
+}
+.lang-toggle button:hover:not(.active) {
+  color: white;
+}
